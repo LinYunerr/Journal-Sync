@@ -27,19 +27,26 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          manifest_version="$(node -p "require('./manifest.json').version")"
-          package_version="$(node -p "require('./package.json').version")"
-          minimum_version="$(node -p "require('./manifest.json').minAppVersion")"
-          mapped_minimum="$(node -p "require('./versions.json')[process.env.RELEASE_TAG] || ''")"
+          if [[ "$RELEASE_TAG" == *-* ]]; then
+            # Pre-release (e.g. 1.0.10-beta.2): keep main branch manifest at the latest formal release
+            # so Obsidian Developer Portal does not reject it, and stamp manifest.json in CI workspace.
+            node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('manifest.json','utf8')); m.version=process.env.RELEASE_TAG; fs.writeFileSync('manifest.json', JSON.stringify(m,null,2)+'\n');"
+            echo "Pre-release tag detected ($RELEASE_TAG); stamped CI manifest.json."
+          else
+            manifest_version="$(node -p "require('./manifest.json').version")"
+            package_version="$(node -p "require('./package.json').version")"
+            minimum_version="$(node -p "require('./manifest.json').minAppVersion")"
+            mapped_minimum="$(node -p "require('./versions.json')[process.env.RELEASE_TAG] || ''")"
 
-          if [ "$RELEASE_TAG" != "$manifest_version" ] || [ "$RELEASE_TAG" != "$package_version" ]; then
-            echo "Tag, manifest.json, and package.json versions must match." >&2
-            exit 1
-          fi
+            if [ "$RELEASE_TAG" != "$manifest_version" ] || [ "$RELEASE_TAG" != "$package_version" ]; then
+              echo "Tag, manifest.json, and package.json versions must match." >&2
+              exit 1
+            fi
 
-          if [ "$mapped_minimum" != "$minimum_version" ]; then
-            echo "versions.json must map the release to manifest.json minAppVersion." >&2
-            exit 1
+            if [ "$mapped_minimum" != "$minimum_version" ]; then
+              echo "versions.json must map the release to manifest.json minAppVersion." >&2
+              exit 1
+            fi
           fi
 
       - name: Install dependencies
