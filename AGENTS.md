@@ -9,7 +9,7 @@ The plugin runs entirely in Obsidian. It must not require a separate backend ser
 ## Release Status
 
 - This plugin is published in the public GitHub repository `Journal-Sync`.
-- Treat `manifest.json` and `package.json` as the source of truth for the current working version. They must stay aligned; the current version is `1.0.9`. On `main`, `manifest.json`, `package.json`, and `versions.json` must always match the latest **formal** GitHub Release (never a pre-release version) so Obsidian Developer Portal does not report `"No release matches your manifest version"`. GitHub Releases may lag until the user explicitly publishes.
+- Treat `manifest.json` and `package.json` as the source of truth for the current working version. They must stay aligned; the current version is `1.0.10`. On `main`, `manifest.json`, `package.json`, and `versions.json` must always match the latest **formal** GitHub Release (never a pre-release version) so Obsidian Developer Portal does not report `"No release matches your manifest version"`. GitHub Releases may lag until the user explicitly publishes.
 - The repository includes both source code and the generated `main.js`; GitHub Releases attach `main.js`, `manifest.json`, and `styles.css`.
 - Publication status is context, not standing permission to write Git history. Do not commit, tag, push, or create a GitHub Release unless the user explicitly requests Git publication in the current task.
 - Continue to use the existing build and verification flow for ordinary changes. A completed build does not imply that Git operations should follow.

@@ -4,7 +4,7 @@ All notable changes to Journal Sync are documented in this file.
 
 ## [Unreleased]
 
-## [1.0.10-beta.1] - 2026-11-27
+## [1.0.10] - 2026-12-05
 
 ### Added
 

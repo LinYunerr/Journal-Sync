@@ -1,6 +1,6 @@
 /*!
- * Journal Sync v1.0.9
- * Build: 2026-12-02 (production)
+ * Journal Sync v1.0.10
+ * Build: 2026-12-04 (production)
  * https://github.com/LinYunerr/Journal-Sync
  */
 var __defProp = Object.defineProperty;
